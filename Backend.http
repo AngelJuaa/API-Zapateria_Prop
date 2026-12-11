@@ -1,0 +1,223 @@
+@host = http://localhost:5282
+# 1) Ejecuta el login y pega el token aquí. 2) Ajusta los ids si tu base no empieza en 1.
+@token = PEGA_TU_TOKEN
+
+### Login (200)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"user":"admin","password":"12345"}
+
+### Ventas sin token (401)
+GET {{host}}/api/venta
+
+### POST Proveedor (201)
+POST {{host}}/api/proveedor
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"nombre":"Calzado del Bajío","pais":"México","telefono":"+524421234567"}
+
+### GET lista Proveedor
+GET {{host}}/api/proveedor
+Authorization: Bearer {{token}}
+
+### GET Proveedor por id
+GET {{host}}/api/proveedor/1
+Authorization: Bearer {{token}}
+
+### PUT Proveedor
+PUT {{host}}/api/proveedor/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"nombre":"Calzado del Bajío","pais":"México","telefono":"+524421234567"}
+
+### Error Proveedor: campo vacío (400)
+POST {{host}}/api/proveedor
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"nombre":"","pais":"México","telefono":"+524421234567"}
+
+### Error Proveedor: id inexistente (404)
+GET {{host}}/api/proveedor/99999
+Authorization: Bearer {{token}}
+
+### POST Marca (201)
+POST {{host}}/api/marca
+Content-Type: application/json
+
+{"nombre":"Marca Demo","proveedorId":1}
+
+### GET lista Marca
+GET {{host}}/api/marca
+
+### GET Marca por id
+GET {{host}}/api/marca/1
+
+### PUT Marca
+PUT {{host}}/api/marca/1
+Content-Type: application/json
+
+{"nombre":"Marca Demo","proveedorId":1}
+
+### Error Marca: FK inexistente (400)
+POST {{host}}/api/marca
+Content-Type: application/json
+
+{"nombre":"Marca sin proveedor","proveedorId":99999}
+
+### Error Marca: id inexistente (404)
+GET {{host}}/api/marca/99999
+
+### POST Categoria (201)
+POST {{host}}/api/categoria
+Content-Type: application/json
+
+{"nombre":"Tenis Demo","descripcion":"Calzado deportivo y casual"}
+
+### GET lista Categoria
+GET {{host}}/api/categoria
+
+### GET Categoria por id
+GET {{host}}/api/categoria/1
+
+### PUT Categoria
+PUT {{host}}/api/categoria/1
+Content-Type: application/json
+
+{"nombre":"Tenis Demo","descripcion":"Calzado deportivo y casual"}
+
+### Error Categoria: campo vacío (400)
+POST {{host}}/api/categoria
+Content-Type: application/json
+
+{"nombre":"","descripcion":"Calzado deportivo"}
+
+### Error Categoria: id inexistente (404)
+GET {{host}}/api/categoria/99999
+
+### POST Zapato (201)
+POST {{host}}/api/zapato
+Content-Type: application/json
+
+{"modelo":"Runner 200","color":"Negro","precio":1299.90,"marcaId":1,"categoriaId":1}
+
+### GET lista Zapato
+GET {{host}}/api/zapato
+
+### GET Zapato por id
+GET {{host}}/api/zapato/1
+
+### PUT Zapato
+PUT {{host}}/api/zapato/1
+Content-Type: application/json
+
+{"modelo":"Runner 200","color":"Negro","precio":1299.90,"marcaId":1,"categoriaId":1}
+
+### Error Zapato: FK inexistente (400)
+POST {{host}}/api/zapato
+Content-Type: application/json
+
+{"modelo":"Runner","color":"Negro","precio":1299.90,"marcaId":99999,"categoriaId":1}
+
+### Error Zapato: id inexistente (404)
+GET {{host}}/api/zapato/99999
+
+### POST Inventario (201)
+POST {{host}}/api/inventario
+Content-Type: application/json
+
+{"zapatoId":1,"talla":26.5,"cantidad":20,"ubicacion":"A-01","fechaIngreso":"2026-12-01"}
+
+### GET lista Inventario
+GET {{host}}/api/inventario
+
+### GET Inventario por id
+GET {{host}}/api/inventario/1
+
+### PUT Inventario
+PUT {{host}}/api/inventario/1
+Content-Type: application/json
+
+{"zapatoId":1,"talla":26.5,"cantidad":20,"ubicacion":"A-01","fechaIngreso":"2026-12-01"}
+
+### Error Inventario: FK inexistente (400)
+POST {{host}}/api/inventario
+Content-Type: application/json
+
+{"zapatoId":99999,"talla":26.5,"cantidad":20,"ubicacion":"A-01","fechaIngreso":"2026-12-01"}
+
+### Error Inventario: id inexistente (404)
+GET {{host}}/api/inventario/99999
+
+### POST Venta (201)
+POST {{host}}/api/venta
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"inventarioId":1,"cantidad":1,"precioUnitario":1299.90,"fechaVenta":"2026-12-10","nombreCliente":"Ana López"}
+
+### GET lista Venta
+GET {{host}}/api/venta
+Authorization: Bearer {{token}}
+
+### GET Venta por id
+GET {{host}}/api/venta/1
+Authorization: Bearer {{token}}
+
+### PUT Venta
+PUT {{host}}/api/venta/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"inventarioId":1,"cantidad":1,"precioUnitario":1299.90,"fechaVenta":"2026-12-10","nombreCliente":"Ana López"}
+
+### Error Venta: campo vacío (400)
+POST {{host}}/api/venta
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"inventarioId":1,"cantidad":1,"precioUnitario":1299.90,"fechaVenta":"2026-12-10","nombreCliente":""}
+
+### Error Venta: id inexistente (404)
+GET {{host}}/api/venta/99999
+Authorization: Bearer {{token}}
+
+### Precio en USD
+GET {{host}}/api/zapato/1/precio-usd
+
+### Eliminar proveedor con marcas (409)
+DELETE {{host}}/api/proveedor/1
+Authorization: Bearer {{token}}
+
+### CORS origen permitido
+OPTIONS {{host}}/api/zapato
+Origin: http://localhost:3000
+Access-Control-Request-Method: GET
+
+### CORS origen no permitido
+OPTIONS {{host}}/api/zapato
+Origin: http://localhost:4000
+Access-Control-Request-Method: GET
+
+### DELETE Venta
+DELETE {{host}}/api/venta/1
+Authorization: Bearer {{token}}
+
+### DELETE Inventario
+DELETE {{host}}/api/inventario/1
+
+### DELETE Zapato
+DELETE {{host}}/api/zapato/1
+
+### DELETE Categoria
+DELETE {{host}}/api/categoria/1
+
+### DELETE Marca
+DELETE {{host}}/api/marca/1
+
+### DELETE Proveedor
+DELETE {{host}}/api/proveedor/1
+Authorization: Bearer {{token}}
