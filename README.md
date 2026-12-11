@@ -72,13 +72,4 @@ Los servicios de las entidades son *keyed services* y se inyectan con `[FromKeye
 
 
 
-| Archivo | Qué mostrar |
-|---|---|
-| 200.png | GET lista |
-| 201.png | POST, con el header Location |
-| 400.png | FK inexistente o campo vacío |
-| 401.png | Ventas sin token |
-| 404.png | Id inexistente |
-| 409.png | Eliminar proveedor con marcas |
-| cors-antes.png | Consola del navegador con el bloqueo |
-| cors-despues.png | Network con `Access-Control-Allow-Origin` |
+
